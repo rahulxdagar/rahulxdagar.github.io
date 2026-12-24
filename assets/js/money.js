@@ -54,7 +54,7 @@ export function network(canvas) {
   }
   function shape(key) {
     mode = 'shape'; sweep = -1; const s = SHAPES[key], m = 34;
-    nodes = s.n.map(([x, y]) => ({ x: m + x * (W - 2 * m), y: m + y * (H - 2 * m), r: 15, bad: true }));
+    nodes = s.n.map(([x, y]) => ({ x: m + x * (W - 2 * m), y: m + y * (H - 2 * m), r: Math.min(15, (H - 2 * m) * 0.085), bad: true }));
     edges = s.e.map(([a, b], i) => ({ a, b, k: 0.08, p: 2, v: 0.34, o: i * 0.11, bad: true }));
   }
   let build = () => city('scatter_gather');

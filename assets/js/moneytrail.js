@@ -3,8 +3,7 @@
 import { $, $$, wait } from './shared.js';
 import { sky } from './sky.js';
 import { network } from './money.js';
-import { field } from './results.js';
-import { tubes } from './lab.js';
+import { field, tubes } from './charts.js';
 
 const on = (sw) => sw.getAttribute('aria-checked') === 'true';
 const toggle = (sw, fn) => sw.addEventListener('click', () => { sw.setAttribute('aria-checked', !on(sw)); fn(); });
