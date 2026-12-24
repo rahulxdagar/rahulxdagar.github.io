@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahul Dagar | Software and data co-op student, Ottawa</title>
+<meta name="description" content="Rahul Dagar is a Master's student in Computer Science (Applied AI, co-op) at the University of Ottawa and a former Software Engineer at Shell. Run his projects from a working control room.">
+<link rel="canonical" href="https://rahulxdagar.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rahulxdagar.github.io/">
+<meta property="og:title" content="Rahul Dagar, software and data">
+<meta property="og:description" content="A portfolio you can operate: break a sensor, trace dirty money, race for the last bed.">
+<meta property="og:image" content="https://rahulxdagar.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#9fc1b0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  try {
+    const s = localStorage.getItem('lights');
+    const off = s ? s === 'off' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.lights = off ? 'off' : 'on';
+  } catch { document.documentElement.dataset.lights = 'on'; }
+</script>
+<script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="rail">
+  <a class="tag" href="#top">Rahul Dagar</a>
+  <nav aria-label="Sections">
+    <a href="#results">Results</a>
+    <a href="#machines">Projects</a>
+    <a href="#log">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <fieldset class="mode">
+    <legend class="sr">Which side of my work to light up</legend>
+    <label><input type="radio" name="mode" value="s"><span>Software</span></label>
+    <label><input type="radio" name="mode" value="sd" checked><span>Both</span></label>
+    <label><input type="radio" name="mode" value="d"><span>Data</span></label>
+  </fieldset>
+  <div class="rail-end">
+    <button class="flip" id="lights" role="switch" aria-checked="true"><i></i><span>Lights</span></button>
+    <button class="flip" id="sound" role="switch" aria-checked="false"><i></i><span>Sound</span></button>
+    <a class="permit-link" href="#permit">Permit <b id="permit-count">0/6</b></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="who">
+    <div class="plate name"><h1>Rahul Dagar</h1></div>
+    <p class="lead">I build software, and the data and AI systems behind it.</p>
+    <p>I'm a first-year Master's student in Computer Science (Applied AI, co-op) at the University of Ottawa. Before that I was a Software Engineer at Shell, on a platform that watches industrial equipment at more than 40 sites. That job is why this page is a control room.</p>
+    <p class="avail"><i class="lamp green on"></i> Looking for my first co-op, from May 2027</p>
+    <div class="keys">
+      <a class="key red" href="Rahul_Dagar_Resume.pdf">Resume</a>
+      <a class="key" href="mailto:rrahu095@uottawa.ca">Email</a>
+      <a class="key" href="https://github.com/rahulxdagar">GitHub</a>
+      <a class="key" href="https://www.linkedin.com/in/rahulxdagar">LinkedIn</a>
+    </div>
+  </div>
+
+  <div class="recorder" id="recorder">
+    <div class="rec-head">
+      <h2>Break a sensor and see which alarm notices</h2>
+      <button class="flip light" id="drive" role="switch" aria-checked="true"><i></i><span>Paper drive</span></button>
+    </div>
+    <div class="glass"><canvas id="paper" role="img" aria-label="A paper chart recorder drawing pressure, temperature and vibration from one simulated compressor"></canvas></div>
+    <div class="deck">
+      <div class="deck-faults" role="group" aria-label="Break a sensor">
+        <button class="key amber" data-fault="stuck">Freeze</button>
+        <button class="key amber" data-fault="drift">Drift</button>
+        <button class="key amber" data-fault="spike">Spike</button>
+      </div>
+      <div class="deck-alarms">
+        <div class="window" id="alarm-fixed"><b>Fixed limits</b><span>quiet</span></div>
+        <div class="window" id="alarm-ae"><b>Autoencoder</b><span>quiet</span></div>
+      </div>
+      <label class="knob">
+        <span class="knob-dial"><input type="range" id="knob" min="0" max="10" step="0.5" value="6"><i></i></span>
+        <span class="knob-name">Sensitivity</span>
+      </label>
+    </div>
+    <p class="tape" id="rec-status" role="status">Healthy. Nothing to report.</p>
+    <p class="rec-note">The second alarm is a small neural network that trained in your browser when this page opened. At Shell I trained autoencoders like it in PyTorch on real sensor data, and false alarms fell about 35% compared with fixed limits.</p>
+  </div>
+</section>
+
+<section class="panel" id="results">
+  <div class="head">
+    <h2>What changed at Shell</h2>
+    <p>Hold the button to swing every needle back to where it was before.</p>
+    <button class="key red wide" id="before" aria-pressed="false">Hold for before</button>
+  </div>
+  <div class="gauges">
+    <figure data-m="s" data-max="5" data-from="4" data-to="0.2" data-unit="seconds">
+      <figcaption><b>~4 s → ~200 ms</b><span>Sensor data API. I rewrote the queries and trimmed the payloads.</span></figcaption></figure>
+    <figure data-m="s" data-max="1.5" data-from="1.2" data-to="0.35" data-unit="seconds">
+      <figcaption><b>1.2 s → 350 ms</b><span>Java inspection service. Fixed its slow database calls and added caching.</span></figcaption></figure>
+    <figure data-m="s" data-max="100" data-from="100" data-to="20" data-unit="% of before">
+      <figcaption><b>API load down ~80%</b><span>Replaced polling with push alerts that reach 1,200+ web clients in under a second.</span></figcaption></figure>
+    <figure data-m="s" data-max="100" data-from="100" data-to="40" data-unit="% of before">
+      <figcaption><b>Release time down ~60%</b><span>Pipelines with GitHub Actions, Docker, Kubernetes and Terraform.</span></figcaption></figure>
+    <figure data-m="d" data-max="10" data-from="8" data-to="0.9" data-unit="seconds">
+      <figcaption><b>8 s → under 1 s</b><span>Dashboard load, using pre-aggregated Delta tables in Databricks.</span></figcaption></figure>
+    <figure data-m="d" data-max="100" data-from="71" data-to="89" data-unit="% correct">
+      <figcaption><b>71% → 89%</b><span>Accuracy of an agent that turns plain-English questions into SQL.</span></figcaption></figure>
+    <figure data-m="d" data-max="100" data-from="100" data-to="65" data-unit="% of before">
+      <figcaption><b>False alarms down ~35%</b><span>Autoencoders on sensor data, in place of fixed limits.</span></figcaption></figure>
+    <figure data-m="d" data-max="100" data-from="100" data-to="40" data-unit="% of before">
+      <figcaption><b>Cost per query down ~60%</b><span>Fine-tuned an open model on 20,000 question and SQL pairs.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="machines" id="machines">
+  <div class="head">
+    <h2>Four projects you can operate</h2>
+    <p>Each machine is a small working model of the real thing. The code is on GitHub.</p>
+  </div>
+
+  <article class="machine" data-m="d">
+    <div class="about">
+      <h3 class="plate">MoneyTrail</h3>
+      <p class="what">An AI agent that investigates money laundering alerts and cites the payments behind every statement.</p>
+      <ul>
+        <li>Adding what both accounts did before a payment took the risk model's F1 from 14.8 to 47.8 (out of 100) on the main test days.</li>
+        <li>The agent follows the money with a local 9B model. Code checks that each finding cites real payments.</li>
+        <li>So far the agent explains cases but doesn't rank them better than a plain model (AUC 0.88 against 0.89). The final test is still to come.</li>
+      </ul>
+      <p class="tech">Python, dbt, DuckDB, XGBoost, LangGraph, MCP, pgvector. Synthetic data from IBM.</p>
+      <p class="links"><a href="https://github.com/rahulxdagar/moneytrail">Code and report</a></p>
+    </div>
+    <div class="device switchboard" id="trail">
+      <p class="device-ask">An account was flagged. Press lit sockets to see where its money went, then decide.</p>
+      <div class="board"><svg viewBox="0 0 520 470" aria-hidden="true"></svg><div class="jacks"></div></div>
+      <div class="board-side">
+        <ol class="ledger" aria-label="Payments found so far"></ol>
+        <p class="tape" role="status"></p>
+        <div class="row">
+          <button class="key red" data-call="launder">Escalate it</button>
+          <button class="key" data-call="clean">False alarm</button>
+          <button class="key ghost" data-new>New case</button>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="machine turn" data-m="sd">
+    <div class="about">
+      <h3 class="plate">ShelterMesh</h3>
+      <p class="what">A live app that matches outreach workers in Ottawa with the nearest suitable shelter bed.</p>
+      <ul>
+        <li>Five views, from street outreach to city operations, with bed holds synced in real time.</li>
+        <li>Row locks in Postgres stop two workers from holding the same last bed.</li>
+        <li>A hold expires after 20 minutes, and cold-weather alerts run on a schedule inside the database.</li>
+      </ul>
+      <p class="tech">TypeScript, Next.js, Supabase, PostgreSQL, PostGIS, pg_cron.</p>
+      <p class="links"><a href="https://shelter-mesh-nqqp.vercel.app/login">Live demo</a> <a href="https://github.com/rahulxdagar/shelter-mesh">Code</a></p>
+    </div>
+    <div class="device dispatch" id="dispatch">
+      <p class="device-ask">One bed is left nearby, and two workers want it at the same moment.</p>
+      <div class="shelters">
+        <div data-shelter="near"><b>Nearest shelter</b><span class="beds"><i class="lamp green on"></i></span><em>1 bed free</em></div>
+        <div data-shelter="next"><b>Next nearest</b><span class="beds"><i class="lamp green on"></i><i class="lamp green on"></i><i class="lamp green on"></i></span><em>3 beds free</em></div>
+      </div>
+      <div class="lanes">
+        <div><b>Worker 1</b><ol data-lane="0"></ol></div>
+        <div><b>Worker 2</b><ol data-lane="1"></ol></div>
+      </div>
+      <p class="tape" role="status">Row lock is off. Press the button and watch what goes wrong.</p>
+      <div class="row">
+        <button class="key red" data-go>Both press Hold</button>
+        <button class="flip light" data-lock role="switch" aria-checked="false"><i></i><span>Row lock</span></button>
+      </div>
+    </div>
+  </article>
+
+  <article class="machine" data-m="d">
+    <div class="about">
+      <h3 class="plate">Verify Before You Link</h3>
+      <p class="what">Can a free model on a laptop replace GPT-4o at finding the code behind a requirement?</p>
+      <ul>
+        <li>Nearly. Qwen2.5-Coder 14B scored F1 0.346 against <span class="nb">GPT-4o's</span> 0.356 with the same prompt.</li>
+        <li>Labelled examples helped Qwen most, from 0.249 to 0.322 on 205 test requirements.</li>
+        <li>Checking the model's claims against the code sounded right but lowered the score. Two of us coded 100 errors to find out why (Cohen's kappa 0.94).</li>
+      </ul>
+      <p class="tech">Java, Python, Ollama. University of Ottawa, with Prabhjot Singh.</p>
+      <p class="links"><a href="https://github.com/rahulxdagar/verify-before-you-link">Code and results</a></p>
+    </div>
+    <div class="device f1" id="f1">
+      <p class="device-ask">Find the best setting. Every reading is a measured result from our test set.</p>
+      <div class="bigdial"></div>
+      <div class="f1-controls">
+        <fieldset class="seg"><legend>Model</legend>
+          <label><input type="radio" name="f1m" value="qwen" checked><span>Qwen 14B</span></label>
+          <label><input type="radio" name="f1m" value="llama"><span>Llama 8B</span></label>
+        </fieldset>
+        <fieldset class="seg wrap"><legend>Added to the prompt</legend>
+          <label><input type="radio" name="f1p" value="base" checked><span>Nothing</span></label>
+          <label><input type="radio" name="f1p" value="def"><span>Definition</span></label>
+          <label><input type="radio" name="f1p" value="sum"><span>Code summary</span></label>
+          <label><input type="radio" name="f1p" value="proj"><span>Project info</span></label>
+          <label><input type="radio" name="f1p" value="ex"><span>Examples</span></label>
+          <label><input type="radio" name="f1p" value="defsum"><span>Definition + summary</span></label>
+        </fieldset>
+        <button class="flip light" data-verify role="switch" aria-checked="false"><i></i><span>Verify claims</span></button>
+      </div>
+      <p class="tape" role="status"></p>
+    </div>
+  </article>
+
+  <article class="machine turn" data-m="s">
+    <div class="about">
+      <h3 class="plate">SnapShred</h3>
+      <p class="what">An iPhone app for clearing out your photos: swipe right to keep, left to shred.</p>
+      <ul>
+        <li>Apple's on-device model captions each photo and suggests whether to keep or shred it.</li>
+        <li>It sorts screenshots into groups such as sign-in codes, tickets and receipts for one-tap cleanup.</li>
+        <li>Nothing is deleted until you confirm, and there's a fallback for phones without Apple Intelligence.</li>
+      </ul>
+      <p class="tech">Swift, SwiftUI, Foundation Models, Vision, PhotoKit. No third-party libraries.</p>
+      <p class="links"><a href="https://github.com/rahulxdagar/SnapShred">Code and screenshots</a></p>
+    </div>
+    <div class="device shredder" id="shredder">
+      <p class="device-ask">Drag a photo left to shred it or right to keep it. The arrow keys work too.</p>
+      <div class="hopper" tabindex="0" role="group" aria-label="Photo pile. Left arrow shreds, right arrow keeps."></div>
+      <div class="slot"></div>
+      <div class="bin"></div>
+      <p class="tape" role="status"></p>
+      <div class="row">
+        <button class="key red" data-do="shred">Shred</button>
+        <button class="key" data-do="keep">Keep</button>
+        <button class="key ghost" data-do="reset">Undo all</button>
+      </div>
+    </div>
+  </article>
+
+  <p class="also"><b>Also on the bench:</b> <a href="https://github.com/rahulxdagar/DeXOR-Exp-Reproduction">a reproduction of DeXOR</a>, a 2026 paper on compressing decimal data. Prabhjot Singh and I matched all 123 published compression figures, couldn't reproduce the speed claims, and patched a rounding bug in the decoder.</p>
+</section>
+
+<section class="log" id="log">
+  <div class="head">
+    <h2>Shift log</h2>
+    <p>Where I've worked and studied. Set the switch at the top to Software or Data and the matching lines light up.</p>
+  </div>
+  <div class="sheets">
+    <article class="sheet">
+      <header><h3>Teaching Assistant</h3><p>University of Ottawa, Ottawa</p><time>Jan 2027 – Apr 2027 (expected)</time></header>
+      <ul><li data-m="sd">Leading labs, demos, tutorials and office hours, and grading for Databases I</li></ul>
+    </article>
+    <article class="sheet">
+      <header><h3>AI Evaluation Engineer (Contract)</h3><p>Outlier, remote</p><time>Oct 2026 – Dec 2026</time></header>
+      <ul>
+        <li data-m="d">Built evaluation tasks for AI agents: multi-step decision scenarios, test data, prompts and scoring rubrics</li>
+        <li data-m="d">Ran hardness checks against target models and graded agents on complex workflows</li>
+      </ul>
+    </article>
+    <article class="sheet">
+      <header><h3>Exceptional Software Engineer (Contract)</h3><p>Mercor, remote</p><time>Sep 2026 – Dec 2026</time></header>
+      <ul>
+        <li data-m="sd">Evaluated code generated by Claude (Anthropic) for correctness, efficiency, edge cases, security and style</li>
+        <li data-m="s">Wrote ideal reference solutions to coding problems</li>
+      </ul>
+    </article>
+    <article class="sheet">
+      <header><h3>Software Engineer</h3><p>Shell plc, Bangalore</p><time>May 2026 – Aug 2026</time></header>
+      <ul>
+        <li data-m="s">Architected real-time push alerts with Azure Event Hubs and WebSockets, reaching 1,200+ web clients in under a second</li>
+        <li data-m="d">Fine-tuned an open LLM with LoRA on 20,000 question and SQL pairs and served it with vLLM on Kubernetes</li>
+        <li data-m="sd">Designed a tool-calling AI agent in .NET that turns plain-English requests into equipment monitoring plans, cutting setup time about 60%</li>
+      </ul>
+    </article>
+    <article class="sheet long">
+      <header><h3>Associate Software Engineer</h3><p>Shell plc, Bangalore</p><time>Aug 2022 – Apr 2026</time></header>
+      <ul>
+        <li data-m="s">Built full-stack features in React, Next.js, TypeScript, .NET Core and GraphQL for a platform covering 40+ sites and 150,000+ sensor tags</li>
+        <li data-m="s">Engineered REST and OData APIs on .NET Core and Azure SQL, about 95% faster after refactoring queries and payloads</li>
+        <li data-m="s">Maintained Java Spring Boot services on AWS with PostgreSQL for an asset inspection product</li>
+        <li data-m="d">Wrote PySpark notebooks in Databricks that resample sensor readings into Delta tables</li>
+        <li data-m="d">Developed Azure Data Factory pipelines and managed table access and lineage in Unity Catalog</li>
+        <li data-m="d">Delivered a RAG-based agent that answers sensor questions by writing SQL</li>
+        <li data-m="d">Trained PyTorch autoencoders for anomaly detection, backtested with precision, recall and ROC curves</li>
+        <li data-m="d">Built a Power BI health report that site engineers used regularly</li>
+        <li data-m="s">Set up CI/CD with GitHub Actions, Docker, Kubernetes and Terraform</li>
+        <li data-m="s">Owned Cypress end-to-end tests and wrote alerting logic test first, with about 30% fewer regressions</li>
+      </ul>
+    </article>
+    <article class="sheet">
+      <header><h3>UI/UX Design Intern</h3><p>Engineer's Cradle, Vellore</p><time>Jul 2021 – Oct 2021</time></header>
+      <ul>
+        <li data-m="s">Designed high-fidelity Figma prototypes for a career mentorship platform for engineering students</li>
+        <li data-m="s">Collaborated with developers to build responsive frontend interfaces that work across devices</li>
+        <li data-m="s">Established a design system and component library that streamlined design-to-engineering hand-off</li>
+      </ul>
+    </article>
+    <article class="sheet">
+      <header><h3>Education</h3></header>
+      <dl>
+        <dt>Master of Computer Science, Applied AI (Co-op)</dt><dd>University of Ottawa, Sep 2026 – Sep 2028 (expected). Machine learning, NLP, deep learning and reinforcement learning, data management.</dd>
+        <dt>BTech, Computer Science and Engineering</dt><dd>Vellore Institute of Technology, Jul 2018 – May 2022. CGPA 9.45/10.</dd>
+      </dl>
+    </article>
+    <article class="sheet">
+      <header><h3>Awards and certificates</h3></header>
+      <dl>
+        <dt>Service Recognition Award, three times</dt><dd>Shell plc, Dec 2023 – Dec 2025. For going above and beyond in implementing new solutions.</dd>
+        <dt>Certified in Cybersecurity (CC)</dt><dd>ISC2, Mar 2024</dd>
+        <dt>Azure Fundamentals (AZ-900)</dt><dd>Microsoft, Feb 2024</dd>
+        <dt>Fundamentals of MCP, Intro to Agents</dt><dd>Hugging Face, Jan 2026 and Oct 2025</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="head">
+    <h2>Skills board</h2>
+    <p>Press a tile to see where I used it.</p>
+    <div class="row">
+      <button class="key" id="lamp-test">Lamp test</button>
+      <div class="scram" id="scram"><button class="scram-btn" tabindex="-1" aria-hidden="true">Trip</button><button class="scram-lid" aria-expanded="false">Do not press</button></div>
+    </div>
+  </div>
+  <div class="annunciator">
+    <p class="tape" id="skill-out" role="status">Every tile here has a job or a project behind it.</p>
+    <h3>Languages</h3>
+    <ul>
+      <li data-m="sd" data-u="AI services and notebooks at Shell, MoneyTrail, research code">Python</li>
+      <li data-m="s" data-u="Shell: .NET APIs and AI agents">C#</li>
+      <li data-m="s" data-u="Shell: Spring Boot services on AWS. Also the Verify Before You Link pipeline">Java</li>
+      <li data-m="s" data-u="Shell's monitoring platform and ShelterMesh">TypeScript</li>
+      <li data-m="s" data-u="Shell's monitoring platform, and this page">JavaScript</li>
+      <li data-m="sd" data-u="Azure SQL at Shell, PostgreSQL in ShelterMesh, DuckDB in MoneyTrail">SQL</li>
+      <li data-m="s" data-u="SnapShred for iPhone">Swift</li>
+      <li data-m="s" data-u="Programming and operating systems courses at VIT">C</li>
+      <li data-m="s" data-u="Sensor boards in the Internet of Things course at VIT">C++</li>
+      <li data-m="s" data-u="Shell's web app, ShelterMesh, and this page">HTML and CSS</li>
+      <li data-m="s" data-u="Scripting on Linux">Bash</li>
+    </ul>
+    <h3>Frameworks and APIs</h3>
+    <ul>
+      <li data-m="s" data-u="Shell: REST and OData APIs, and agents">.NET Core</li>
+      <li data-m="s" data-u="Shell: data access in .NET services">EF Core</li>
+      <li data-m="s" data-u="Shell's monitoring platform and ShelterMesh">React</li>
+      <li data-m="s" data-u="Shell's monitoring platform and ShelterMesh">Next.js</li>
+      <li data-m="s" data-u="Shell: asset inspection services on AWS">Spring Boot</li>
+      <li data-m="sd" data-u="Shell: an MCP server that gives agents equipment context">FastAPI</li>
+      <li data-m="s" data-u="Shell: the configuration service">GraphQL</li>
+      <li data-m="s" data-u="Shell: reporting and data APIs">REST and OData</li>
+      <li data-m="s" data-u="Shell: critical alerts to 1,200+ web clients">WebSockets</li>
+      <li data-m="s" data-u="SnapShred for iPhone">SwiftUI</li>
+    </ul>
+    <h3>Data</h3>
+    <ul>
+      <li data-m="d" data-u="Shell: notebooks and summary tables for sensor data">Databricks</li>
+      <li data-m="d" data-u="Shell: resampling sensor readings">PySpark</li>
+      <li data-m="d" data-u="Shell: pre-aggregated tables that cut dashboard load from 8 s to under 1 s">Delta tables</li>
+      <li data-m="d" data-u="Shell: table access and lineage">Unity Catalog</li>
+      <li data-m="d" data-u="Shell: pipelines between Azure SQL, storage and Databricks">Data Factory</li>
+      <li data-m="sd" data-u="Shell: the database behind the reporting APIs">Azure SQL</li>
+      <li data-m="sd" data-u="ShelterMesh, with PostGIS and row locks. Also inspection services at Shell">PostgreSQL</li>
+      <li data-m="s" data-u="Shell: platform configuration">MongoDB</li>
+      <li data-m="d" data-u="Shell: a health report used by site engineers">Power BI</li>
+      <li data-m="d" data-u="Shell: alarm history and evaluation results. Also MoneyTrail">pandas</li>
+      <li data-m="d" data-u="MoneyTrail: 5 million transactions, with data tests">dbt and DuckDB</li>
+      <li data-m="d" data-u="MoneyTrail's risk model">XGBoost</li>
+      <li data-m="d" data-u="Charts in notebooks at Shell">matplotlib</li>
+      <li data-m="d" data-u="Shell: cleaning tag lists, pivot tables on tickets">Excel</li>
+    </ul>
+    <h3>AI and machine learning</h3>
+    <ul>
+      <li data-m="d" data-u="Shell: the agent that answers sensor questions with SQL">RAG</li>
+      <li data-m="sd" data-u="Monitoring plans at Shell, investigations in MoneyTrail">AI agents</li>
+      <li data-m="sd" data-u="An equipment-context server at Shell, and MoneyTrail's tools">MCP</li>
+      <li data-m="d" data-u="Shell: 20,000 question and SQL pairs">LoRA fine-tuning</li>
+      <li data-m="d" data-u="Shell: serving the fine-tuned model on Kubernetes">vLLM</li>
+      <li data-m="d" data-u="Shell: autoencoders for anomaly detection">PyTorch</li>
+      <li data-m="d" data-u="Shell: agents. Also MoneyTrail">LangGraph</li>
+      <li data-m="d" data-u="Shell: agents with equipment context">LangChain</li>
+      <li data-m="d" data-u="Shell: fine-tuning with Transformers and PEFT">Hugging Face</li>
+      <li data-m="d" data-u="Shell: model versions and promotion. Also MoneyTrail">MLflow</li>
+      <li data-m="d" data-u="Shell: retrieval for the SQL agent">Azure AI Search</li>
+      <li data-m="d" data-u="Shell, Mercor, Outlier and Verify Before You Link">Model evaluation</li>
+      <li data-m="d" data-u="MoneyTrail and Verify Before You Link, all on a laptop">Ollama</li>
+    </ul>
+    <h3>Cloud and practice</h3>
+    <ul>
+      <li data-m="sd" data-u="Shell: where the monitoring platform runs">Azure</li>
+      <li data-m="s" data-u="Shell: asset inspection services">AWS</li>
+      <li data-m="s" data-u="Shell: builds and releases. Also MoneyTrail">Docker</li>
+      <li data-m="s" data-u="Shell: services and model serving">Kubernetes</li>
+      <li data-m="s" data-u="Shell: cloud environments as code">Terraform</li>
+      <li data-m="s" data-u="CI/CD at Shell, checks in MoneyTrail">GitHub Actions</li>
+      <li data-m="s" data-u="Shell: builds and releases">Azure DevOps</li>
+      <li data-m="s" data-u="Shell: tracing alerts from end to end">OpenTelemetry</li>
+      <li data-m="s" data-u="Shell: end-to-end tests I owned">Cypress</li>
+      <li data-m="s" data-u="Shell: alerting rules, tests written first">xUnit and TDD</li>
+      <li data-m="sd" data-u="Shell: sprint planning, story points and retrospectives">Agile (Scrum)</li>
+      <li data-m="sd" data-u="Every project on this page">Git</li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="call">
+    <h2>The line is open</h2>
+    <p>I'm looking for a co-op in software, data or AI starting in May 2027, for four or eight months, anywhere in Canada.</p>
+    <a class="mail" href="mailto:rrahu095@uottawa.ca">rrahu095@uottawa.ca</a>
+    <div class="keys">
+      <button class="key dark" id="copy">Copy email</button>
+      <a class="key dark" href="tel:+13433363029">+1 343-336-3029</a>
+      <a class="key dark" href="Rahul_Dagar_Resume.pdf">Resume</a>
+      <a class="key dark" href="https://www.linkedin.com/in/rahulxdagar">LinkedIn</a>
+      <a class="key dark" href="https://github.com/rahulxdagar">GitHub</a>
+    </div>
+  </div>
+  <a class="phone" href="tel:+13433363029" aria-label="Call Rahul"></a>
+  <div class="ticket" id="permit">
+    <h3>Operator's permit</h3>
+    <ol>
+      <li data-task="fault"><a href="#recorder">Catch a broken sensor</a></li>
+      <li data-task="case"><a href="#trail">Get a laundering case right</a></li>
+      <li data-task="bed"><a href="#dispatch">Stop a double booking</a></li>
+      <li data-task="f1"><a href="#f1">Find the best prompt</a></li>
+      <li data-task="shred"><a href="#shredder">Shred a photo</a></li>
+      <li data-task="trip"><a href="#scram">Press what you shouldn't</a></li>
+    </ol>
+    <p id="permit-note">Run all six to earn it.</p>
+  </div>
+</section>
+
+</main>
+<footer>
+  <p>Rahul Dagar, Ottawa, Canada. Plain HTML, CSS and JavaScript, with no trackers. <a href="https://github.com/rahulxdagar/rahulxdagar.github.io">See the source</a></p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
