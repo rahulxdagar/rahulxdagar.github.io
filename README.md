@@ -1,25 +1,32 @@
 # rahulxdagar.github.io
 
-My portfolio, built as a working control room: https://rahulxdagar.github.io
+My portfolio: https://rahulxdagar.github.io
 
-Break a sensor and watch an autoencoder catch it, trace money through a switchboard, race two people for the last
-shelter bed, and shred some photos.
+Break a machine and watch a small neural network notice, drive along my story, launch a rocket, throw my skills around,
+and read the [interactive MoneyTrail report](https://rahulxdagar.github.io/moneytrail/).
 
 ## How it works
 
-Plain HTML, CSS and JavaScript modules. There is no build step, framework or tracker.
+Plain HTML, CSS and JavaScript modules. There is no build step, framework, image library or tracker. The graphics are
+drawn with CSS, SVG and canvas.
 
 | File | What it does |
 |---|---|
-| `index.html` | All the content, readable without JavaScript |
-| `assets/style.css` | The look, with a lights-off mode |
-| `assets/js/detector.js` | Simulated sensors and a small autoencoder that trains in the browser in about 50 ms |
-| `assets/js/recorder.js` | The paper chart recorder and its alarms |
-| `assets/js/machines.js` | The four project machines |
-| `assets/js/main.js` | Gauges, skills board, switches and the operator's permit |
+| `index.html`, `moneytrail/index.html` | All the text, readable without JavaScript |
+| `assets/style.css` | The look, by day and at night |
+| `assets/js/plant.js` | The 3D plant, built from CSS transforms |
+| `assets/js/detector.js` | Simulated sensors and an autoencoder that trains in the browser in about 50 ms |
+| `assets/js/story.js`, `results.js` | The road, the rocket, the race and the 100 balls |
+| `assets/js/projects.js`, `money.js`, `lab.js` | Project models and measured results |
+| `assets/js/pit.js` | The skills you can throw |
+| `assets/js/moneytrail.js` | The MoneyTrail report |
 
-The sensor readings, accounts and shelter beds are made up. The F1 dial shows measured results from
-[Verify Before You Link](https://github.com/rahulxdagar/verify-before-you-link).
+The sensor readings, payments and shelter beds on the page are made up. The results are measured, and come from
+[MoneyTrail](https://github.com/rahulxdagar/moneytrail),
+[Verify Before You Link](https://github.com/rahulxdagar/verify-before-you-link),
+[the DeXOR reproduction](https://github.com/rahulxdagar/DeXOR-Exp-Reproduction),
+[fraud detection](https://github.com/rahulxdagar/Transaction-Fraud-Detection-ML) and
+[sign language translation](https://github.com/rahulxdagar/Gesture-Recognition-for-Sign-Language-Translation).
 
 ## Run it locally
 
@@ -32,5 +39,5 @@ on `file://` pages.
 
 ## Fonts
 
-[National Park](https://fonts.google.com/specimen/National+Park) and [B612](https://fonts.google.com/specimen/B612),
-both under the SIL Open Font License.
+[Unbounded](https://fonts.google.com/specimen/Unbounded) and [Onest](https://fonts.google.com/specimen/Onest), both
+under the SIL Open Font License.

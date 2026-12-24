@@ -29,7 +29,7 @@ export class Machine {
   }
 
   inject(kind, tag = Math.floor(this.r() * 3)) {
-    const seconds = { spike: 0.7, drift: 7, stuck: 7 }[kind];
+    const seconds = { spike: 0.7, drift: 7, stuck: 7, broken: 60 }[kind];
     this.fault = { kind, tag, age: 0, life: seconds * HZ, held: this.last[tag], sign: this.r() < 0.5 ? -1 : 1 };
     return this.fault;
   }
@@ -48,6 +48,7 @@ export class Machine {
     if (f) {
       if (f.kind === 'spike') out[f.tag] += f.sign * 1.9 * Math.sin((Math.PI * f.age) / f.life);
       if (f.kind === 'drift') out[f.tag] += f.sign * 0.95 * Math.min(1, f.age / (f.life * 0.75));
+      if (f.kind === 'broken') { const k = Math.min(1, f.age / 24); out[f.tag] += f.sign * 1.15 * k + 0.5 * k * Math.sin(f.age * 1.7); }
       if (f.kind === 'stuck') out[f.tag] = f.held + gauss(this.r) * 0.004;
       if (++f.age >= f.life) this.fault = null;
     }
