@@ -1,6 +1,6 @@
 // Small drawings and helpers used across the page.
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-export const words = (s) => esc(s).replace(/co-op/g, '<span class="nb">co-op</span>'); // never break "co-op" over two lines
+export const words = (s) => esc(s).replace(/co-op|GPT-4o/g, '<span class="nb">$&</span>'); // never break these over two lines
 export const arrow = '<svg class="arr" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg>';
 
 // The mark: an R built from a post, a dial and a leg. The needle is the dial's hand.

@@ -35,7 +35,7 @@ export default {
       'So my main result uses 9 and 10 September only. I also found that the order of the rows gave part of the answer away, and built new IDs that give no hint.',
     ],
     chart: {
-      title: 'How much of each day is laundering',
+      type: 'days', title: 'How much of each day is laundering',
       note: 'Share of all payments that day, 1 to 18 September',
       split: 10,
       labels: ['Normal days: about 0.1%', 'After 10 September: 59%'],
@@ -56,9 +56,10 @@ export default {
     ['Code checks the proof', 'Every finding must point to real payments. What still fails after two repairs is removed. Then a person decides.', 'No proof, no finding.'],
   ],
 
-  results: {
-    find: {
-      title: 'Finding dirty payments',
+  stepsSet: 'money',
+  results: [
+    {
+      type: 'bars', size: 'half', title: 'Finding dirty payments',
       big: ['3×', 'better once the model also sees what both accounts did before'],
       note: 'F1 score out of 100 on 9 and 10 September, days I used only once. The thin line is the 95% range.',
       max: 60,
@@ -69,8 +70,8 @@ export default {
       ],
       after: 'On those days, 49% of its alerts are right and it finds 47% of the dirty payments. On the full test period it scores 65, close to published results (63 to 65).',
     },
-    sort: {
-      title: 'Sorting the alerts',
+    {
+      type: 'dumbbell', size: 'half', title: 'Sorting the alerts',
       big: ['0.58 → 0.80', 'on the 133 hardest alerts, after learning from closed cases'],
       note: 'AUC: how often a real case ranks above a false alarm. 0.5 is a coin flip, 1 is perfect.',
       min: 0.5,
@@ -83,8 +84,8 @@ export default {
       ],
       after: 'I also used that day to choose the design, so these two are probably a bit too good.',
     },
-    judge: {
-      title: 'Who judges best?',
+    {
+      type: 'dots', size: 'full', title: 'Who judges best?',
       note: '40 practice cases: 20 real, 20 false alarms. A filled dot is a right decision.',
       heads: ['Real cases passed on', 'False alarms thrown out'],
       of: 20,
@@ -95,7 +96,7 @@ export default {
       ],
       after: 'The agent gets 30 of 40 right. Closed cases alone get 31. When the agent wanted to change the estimate, it was right 6 times out of 19.',
     },
-  },
+  ],
 
   shapes: {
     title: 'Dirty money moves in shapes.',

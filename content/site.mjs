@@ -35,15 +35,21 @@ export const front = {
   ],
 };
 
-// ready: false shows the item in the menu, but not as a link yet.
 export const menu = [
-  { name: 'Shell', href: '#shell', note: 'Four years of software, data and AI.', ready: false },
-  { name: 'Projects', href: '#projects', note: 'A question first. Then the numbers.', ready: true },
-  { name: 'Experience', href: '#experience', note: "Where I've worked and studied.", ready: false },
-  { name: 'Contact', href: '#contact', note: 'The shortest section. My favourite.', ready: true },
+  { name: 'About', href: '#about', note: 'Vellore, Bangalore, Ottawa. Next: your team?' },
+  { name: 'Shell', href: '#shell', note: 'Four years of software, data and AI.' },
+  { name: 'Projects', href: '#projects', note: 'A question first. Then the numbers.' },
+  { name: 'Apps', href: '#apps', note: 'Things you can tap.' },
+  { name: 'Experience', href: '#experience', note: 'Where I’ve worked and studied.' },
+  { name: 'Skills', href: '#skills', note: 'What I work with.' },
+  { name: 'Certificates', href: '#certificates', note: 'I keep learning.' },
+  { name: 'Contact', href: '#contact', note: 'The shortest section. My favourite.' },
 ];
 
-// Photos by other people. The licence asks for a credit and a note that the photo was changed.
+// Photos are recoloured and cropped.
 export const credits = [
-  { what: 'Ottawa', who: 'Andrevruas', licence: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Ottawa_vista_canada.JPG', terms: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+  { what: 'Ottawa', who: 'Andrevruas', href: 'https://commons.wikimedia.org/wiki/File:Ottawa_vista_canada.JPG', licence: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+  { what: 'Vellore', who: 'Foceye', href: 'https://commons.wikimedia.org/wiki/File:Vellore_Fort_-_Moat.jpg', licence: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+  { what: 'Bangalore', who: 'IM3847', href: 'https://commons.wikimedia.org/wiki/File:Panorama_of_Vidhana_Soudha,_Bengaluru_(January_2019)_(cropped).jpg', licence: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+  { what: 'Tabaret Hall', who: 'Mkabir1988', href: 'https://commons.wikimedia.org/wiki/File:PXL_20210828_181009004.PORTRAIT_2.jpg', licence: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/' },
 ];
