@@ -1,1 +1,5 @@
 .DS_Store
+dist/
+preview/
+node_modules/
+/Rahul Dagar Photo.jpeg

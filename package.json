@@ -1,0 +1,10 @@
+{
+  "name": "rahulxdagar.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "release": "node build.mjs && cp -R dist/. .",
+    "start": "node build.mjs && node serve.mjs"
+  }
+}
