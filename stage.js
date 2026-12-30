@@ -88,12 +88,62 @@ function sensor(area) {
   return { scenes, extra, round: () => false, alive: [0, 3], sway: drift0 };
 }
 
+// Forty boards, the student jobs, one posting with the line that rules you out, the wall, the tracker
+function jobs(area, st) {
+  const isJob = (i) => i % 22 === 13 && i < 981; // forty-four of them
+  const no = new Set([3, 9, 14, 20, 27, 33, 41]), ask = new Set([6, 17, 24, 36, 39]);
+  const COLS = [['Saved', 14], ['Applied', 10], ['Interview', 6], ['Offer', 2]]; // the 32 that are clear
+  const tiles = (fn, dim) => {
+    const A = area(), cols = st.phone ? 8 : 11, rows = 44 / cols, c = Math.min(A.w / cols, A.h / Math.ceil(rows));
+    let k = 0;
+    return scenes[0]().map((p, i) => { if (!isJob(i)) return { ...p, a: dim }; const n = k++; return fn(n, A.cx + ((n % cols) - (cols - 1) / 2) * c, A.cy + (Math.floor(n / cols) - (Math.ceil(rows) - 1) / 2) * c, c * 0.78); });
+  };
+  const board = () => { const A = area(), w = Math.min(A.w, 760) / 4, c = Math.min(w * 0.36, (A.h - 40) / 7); return { c, x: (k) => A.cx + (k - 1.5) * w, y: A.cy - (c * 7) / 2 + 24 }; };
+  const LINE = 6, page = () => { const A = area(), w = Math.min(A.w * 0.9, 620), gap = Math.min(A.h / 12, 40); return { w, gap, x: A.cx - w / 2, y: A.cy - gap * 5.5 }; };
+  const scenes = [
+    () => {
+      const A = area(), cols = A.w > A.h ? 8 : 5, rows = 40 / cols, c = Math.min(A.w / cols, A.h / rows), s = (c * 0.72) / 5;
+      return Array.from({ length: N }, (_, i) => { const b = Math.floor(i / 25), q = i % 25; return at(A.cx + ((b % cols) - (cols - 1) / 2) * c + ((q % 5) - 2) * s, A.cy + (Math.floor(b / cols) - (rows - 1) / 2) * c + (Math.floor(q / 5) - 2) * s, s * 0.66, 1); });
+    },
+    () => tiles((n, x, y, s) => at(x, y, s, 1), 0.1),
+    () => {
+      const P = page(), unit = P.w / 62, len = [0.5, 0.96, 0.9, 0.98, 0.7, 0.94, 0.86, 0.97, 0.62, 0.95, 0.9, 0.55];
+      return Array.from({ length: N }, (_, i) => {
+        const r = i % 12;
+        let q = Math.floor(rnd(i + 5) * 62 * len[r]);
+        if ((q * 7 + r * 3) % 9 === 0) q = Math.max(1, q - 1); // gaps between words
+        return at(P.x + (q + 0.5) * unit, P.y + r * P.gap, unit * 1.02, r === LINE ? 1 : 0.4, r === LINE ? RED : SUN);
+      });
+    },
+    () => tiles((n, x, y, s) => (no.has(n) ? at(x, y, s, 1, RED) : at(x, y, s, 1, SUN, ask.has(n) ? 1 : 0)), 0.04),
+    () => {
+      const B = board(), spot = COLS.flatMap(([, n], k) => Array.from({ length: n }, (_, j) => [B.x(k) + ((j % 2) - 0.5) * B.c, B.y + (Math.floor(j / 2) + 0.5) * B.c]));
+      let k = 0, m = 0;
+      return scenes[3]().map((p, i) => { if (!isJob(i)) return { ...p, a: 0 }; const n = k++; if (no.has(n) || ask.has(n)) return { ...p, a: 0 }; const [x, y] = spot[m++]; return at(x, y, B.c * 0.8, 1); });
+    },
+  ];
+  const extra = (g, step, to, show, t) => {
+    if (step === 0 && !st.calm) { // one board after the other is checked
+      const b = Math.floor(t / 260) % 40, p = to[b * 25 + 12], s = p.s * 9.4;
+      g.strokeStyle = `rgba(255,250,240,${show})`; g.lineWidth = 2; g.strokeRect(p.x - s / 2, p.y - s / 2, s, s);
+    }
+    if (step === 2) { const P = page(), h = P.gap * 0.86; g.strokeStyle = `rgba(${RED},${show})`; g.lineWidth = 2; g.strokeRect(P.x - 10, P.y + LINE * P.gap - h / 2, P.w * 0.86 + 20, h); }
+    if (step === 3) {
+      let n = 0;
+      g.strokeStyle = `rgba(11,10,9,${show})`; g.lineWidth = 3;
+      to.forEach((p, i) => { if (!isJob(i)) return; if (no.has(n++)) { const s = p.s / 2; g.beginPath(); g.moveTo(p.x - s, p.y - s); g.lineTo(p.x + s, p.y + s); g.stroke(); } });
+    }
+    if (step === 4) { const B = board(); g.fillStyle = `rgba(${SUN},${show})`; g.textAlign = 'center'; g.font = `700 ${st.phone ? 15 : 20}px ${getComputedStyle(document.body).fontFamily}`; COLS.forEach(([name], k) => g.fillText(name, B.x(k), B.y - 14)); }
+  };
+  return { scenes, extra, round: () => false, alive: [0] };
+}
+
 function stage(box) {
   const cv = $('canvas', box), g = cv.getContext('2d'), cap = $('.cap', box), items = $$('.steps li', box), marks = $$('.ticks li', box), list = $('.steps ol', box);
   let W = 0, H = 0, now = [], from = [], to = [], t0 = -1e9, step = -1, raf = 0, near = false;
   // The free area of the picture, between the step numbers and the caption
   const area = () => { const s = phone.matches, y = s ? 56 : 70, b = H - (s ? 100 : 86); return { x: W * 0.06, y, w: W * 0.88, h: b - y, cx: W / 2, cy: (y + b) / 2 }; };
-  const set = { money, sensor }[box.dataset.steps](area, { calm, get phone() { return phone.matches; } });
+  const set = { money, sensor, jobs }[box.dataset.steps](area, { calm, get phone() { return phone.matches; } });
   const ease = (t) => 1 - (1 - t) ** 4;
 
   function draw(t) {

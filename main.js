@@ -163,6 +163,7 @@ function charts() {
     c.addEventListener('pointerleave', () => { tip.style.opacity = 0; });
   });
   const shapes = $('.p-shapes ul');
+  $$('.map').forEach((m) => new IntersectionObserver(([e]) => m.classList.toggle('go', e.isIntersecting)).observe(m)); // the map only moves while you see it
   if (shapes) new IntersectionObserver(([e]) => shapes.classList.toggle('go', e.isIntersecting && phone.matches)).observe(shapes);
 }
 

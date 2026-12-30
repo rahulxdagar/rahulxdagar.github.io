@@ -4,7 +4,6 @@ export default {
   id: 'verify',
   name: 'Verify Before You Link',
   lines: ['Verify Before', 'You Link'], // two lines on a phone
-  tone: 'dark',
   fit: 0.116,
   fitPhone: 0.194,
   when: 'University of Ottawa, fall 2026',

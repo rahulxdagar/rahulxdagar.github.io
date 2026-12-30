@@ -6,7 +6,6 @@
 export default {
   id: 'moneytrail',
   name: 'MoneyTrail',
-  tone: 'sun',
   fit: 0.228, // size of the name, as a share of the page width
   when: 'Own project, December 2026',
   tags: ['machine learning', 'AI agent', 'data pipeline', 'honest tests'],

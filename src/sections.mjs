@@ -1,5 +1,5 @@
-// About, Shell, apps, experience, school, skills and certificates.
-import { esc, words, arrow, btn } from './parts.mjs';
+// About, Shell, small projects, experience, school, skills and certificates.
+import { esc, words, arrow } from './parts.mjs';
 import { figure } from './charts.mjs';
 import { head, stage, facts } from './project.mjs';
 
@@ -54,18 +54,10 @@ export const shell = (s) => `
   <div class="p-found"><h3 class="lab">[ ${esc(s.end[0].toLowerCase())} ]</h3><p class="say rv">${esc(s.end[1])}</p><p class="more">${esc(s.extra)}</p></div>
 </section>`;
 
-export const apps = (a) => `
-<section class="sec dark apps" id="apps" aria-labelledby="apps-h">
-  <p class="lab">[ apps ]</p>
-  <h2 class="huge rv" id="apps-h">${esc(a.title)}</h2>
-  ${a.items.map((x) => `<article class="app g ${x.shots.length > 1 ? 'tall' : 'wide'}">
-    <div class="shots reel"${x.shots.length > 1 ? ` tabindex="0" role="group" aria-label="${x.name} screens"` : ''}>${x.shots.map(([f, alt, w, h]) => `<img src="img/shots/${f}.webp" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy">`).join('')}</div>
-    <div class="a-text"><p class="lab">[ ${esc(x.tag.toLowerCase())} ]</p><h3>${x.name}</h3><p class="q">${esc(x.question)}</p><p>${esc(x.text)}</p>
-      <dl>${x.l.map(([k, t]) => `<div><dt>${esc(k)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>
-      <p class="with">${esc(x.built)}</p>${x.credit ? `<p class="with">${esc(x.credit)}</p>` : ''}
-      <div class="acts">${btn(['See the code', x.link])}</div></div>
-  </article>`).join('')}
-  <div class="small"><h3 class="lab">[ small projects ]</h3><ul>${a.small.map(([n, t, h]) => `<li><a href="${h}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(t)}</span>${arrow}</a></li>`).join('')}</ul></div>
+export const small = (l) => `
+<section class="sec dark small" id="small" aria-labelledby="small-h">
+  <h2 class="lab" id="small-h">[ small projects ]</h2>
+  <ul>${l.map(([n, t, h]) => `<li><a href="${h}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(t)}</span>${arrow}</a></li>`).join('')}</ul>
 </section>`;
 
 export const background = (w, s) => `

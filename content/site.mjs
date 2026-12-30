@@ -38,8 +38,7 @@ export const front = {
 export const menu = [
   { name: 'About', href: '#about', note: 'Vellore, Bangalore, Ottawa. Next: your team?' },
   { name: 'Shell', href: '#shell', note: 'Four years of software, data and AI.' },
-  { name: 'Projects', href: '#projects', note: 'A question first. Then the numbers.' },
-  { name: 'Apps', href: '#apps', note: 'Things you can tap.' },
+  { name: 'Projects', href: '#projects', note: 'Apps, cloud, AI and research.' },
   { name: 'Experience', href: '#experience', note: 'Where I’ve worked and studied.' },
   { name: 'Skills', href: '#skills', note: 'What I work with.' },
   { name: 'Certificates', href: '#certificates', note: 'I keep learning.' },

@@ -1,7 +1,7 @@
 import { site, contact, front, menu, credits } from '../content/site.mjs';
 import { esc, words, arrow, mark, btn } from './parts.mjs';
 import { project } from './project.mjs';
-import { about, shell, apps, background, skills, certificates } from './sections.mjs';
+import { about, shell, small, background, skills, certificates } from './sections.mjs';
 
 const actions = `${btn(['Resume', contact.resume, 'solid'], ' target="_blank"')}${btn(['Email', `mailto:${contact.email}`])}${btn(['LinkedIn', contact.linkedin])}${btn(['GitHub', contact.github])}`;
 
@@ -54,7 +54,7 @@ const hero = ({ projects }) => `
     <div class="h-intro"><p class="lede">${words(front.intro)}</p><p>${words(front.more)}</p></div>
     <figure class="photo"><img class="card" src="img/ottawa.webp" width="900" height="600" alt="Parliament Hill in Ottawa, seen from the river"><img class="me" src="img/rahul.webp" width="800" height="1000" alt="Rahul Dagar" fetchpriority="high"><figcaption class="stamp"><span>${front.stamp[0]}</span><b>${front.stamp[1]}</b></figcaption></figure>
     <dl class="h-facts">${front.facts.map(([k, a, b]) => `<div><dt>[ ${k.toLowerCase()} ]</dt><dd><b>${words(a)}</b>${words(b)}</dd></div>`).join('')}</dl>
-    <div class="h-work"><h2 class="lab">[ top projects ]</h2><ol>${projects.map((p) => `<li><a href="#${p.id}"><b>${esc(p.name)}</b><span>${words(p.question)}</span>${arrow}</a></li>`).join('')}</ol></div>
+    <div class="h-work"><h2 class="lab">[ top projects ]</h2><ol>${projects.slice(0, 4).map((p) => `<li><a href="#${p.id}"><b>${esc(p.name)}</b><span>${words(p.question)}</span>${arrow}</a></li>`).join('')}</ol></div>
   </div>
   <dl class="h-nums">${front.numbers.map(([k, n, t]) => `<div><dt><span>${k}</span><b>${esc(n)}</b></dt><dd>${esc(t)}</dd></div>`).join('')}</dl>
 </section>`;
@@ -83,7 +83,7 @@ ${about(d.about)}
 ${shell(d.shell)}
 ${opener(d)}
 ${d.projects.map(project).join('\n')}
-${apps(d.apps)}
+${small(d.small)}
 ${background(d.work, d.school)}
 ${skills(d.skills)}
 ${certificates(d.learn)}

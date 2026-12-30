@@ -6,7 +6,7 @@ const pips = (n, of, cols) => `<span class="pips" style="--cols:${cols}" aria-hi
 
 export const bars = (c) => `<table class="bars">
 <thead class="sr"><tr><th>Name</th><th>Score</th></tr></thead><tbody>
-${c.rows.map(([name, v, ci, kind], i) => `<tr class="${kind}" style="--v:${v / c.max};--i:${i}"><th scope="row">${esc(name)}</th><td><span class="track" aria-hidden="true"><i></i>${ci ? `<u style="--a:${ci[0] / c.max};--b:${ci[1] / c.max}"></u>` : ''}</span><b style="--at:${(ci ? ci[1] : v) / c.max}">${v.toFixed(c.digits ?? 1)}${ci ? `<span class="sr"> (95% range ${ci[0].toFixed(1)} to ${ci[1].toFixed(1)})</span>` : ''}</b></td></tr>`).join('\n')}
+${c.rows.map(([name, v, ci, kind], i) => `<tr class="${kind}" style="--v:${v / c.max};--i:${i}"><th scope="row">${esc(name)}</th><td><span class="track" aria-hidden="true"><i></i>${ci ? `<u style="--a:${ci[0] / c.max};--b:${ci[1] / c.max}"></u>` : ''}</span><b style="--at:${(ci ? ci[1] : v) / c.max}">${v.toLocaleString('en-CA', { minimumFractionDigits: c.digits ?? 1, maximumFractionDigits: c.digits ?? 1 })}${c.unit ?? ''}${ci ? `<span class="sr"> (95% range ${ci[0].toFixed(1)} to ${ci[1].toFixed(1)})</span>` : ''}</b></td></tr>`).join('\n')}
 </tbody></table>`;
 
 const pos = (v, c) => ((v - c.min) / (c.max - c.min)).toFixed(4);

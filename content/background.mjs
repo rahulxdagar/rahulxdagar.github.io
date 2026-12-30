@@ -24,10 +24,10 @@ export const skills = {
   key: ['Used at work', 'Used in my studies and own projects'],
   groups: [
     ['Languages', ['Python', 'C#', 'Java', 'TypeScript', 'JavaScript', 'SQL', 'Bash', 'HTML', 'CSS'], ['Swift', 'C', 'C++']],
-    ['Web and APIs', ['.NET Core', 'React', 'Next.js', 'Spring Boot', 'FastAPI', 'GraphQL', 'REST', 'OData', 'WebSockets', 'EF Core'], ['SwiftUI', 'Supabase']],
+    ['Web and APIs', ['.NET Core', 'React', 'Next.js', 'Spring Boot', 'FastAPI', 'GraphQL', 'REST', 'OData', 'WebSockets', 'EF Core'], ['Vite', 'SwiftUI', 'Supabase']],
     ['Data', ['Databricks', 'PySpark', 'Delta tables', 'Azure Data Factory', 'Unity Catalog', 'Microsoft Fabric', 'Great Expectations', 'Azure SQL', 'PostgreSQL', 'MongoDB', 'Event Hubs', 'pandas', 'Power BI', 'Excel'], ['DuckDB', 'dbt', 'PostGIS']],
     ['AI and machine learning', ['PyTorch', 'scikit-learn', 'SciPy', 'MLflow', 'Hugging Face', 'LoRA', 'vLLM', 'RAG', 'AI agents', 'MCP', 'LangChain', 'LangGraph', 'Microsoft Foundry', 'Azure AI Search', 'pgvector', 'RAGAS', 'Langfuse', 'Prompt engineering'], ['XGBoost', 'SHAP', 'Ollama', 'Apple Foundation Models']],
-    ['Cloud', ['Azure', 'AWS', 'Docker', 'Kubernetes', 'Helm', 'Terraform', 'GitHub Actions', 'Azure DevOps', 'Linux', 'OpenTelemetry'], ['Vercel']],
+    ['Cloud', ['Azure', 'AWS', 'Amazon S3', 'AWS Lambda', 'Docker', 'Kubernetes', 'Helm', 'Terraform', 'GitHub Actions', 'Azure DevOps', 'Linux', 'OpenTelemetry'], ['Vercel', 'AWS CDK', 'DynamoDB', 'Amazon SQS', 'Amazon SES', 'EventBridge', 'CloudWatch', 'IAM']],
     ['Quality and teamwork', ['Test-driven development', 'xUnit', 'Jest', 'Cypress', 'Code reviews', 'Agile (Scrum)', 'Git', 'Figma', 'Claude', 'GitHub Copilot'], []],
   ],
 };

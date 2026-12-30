@@ -26,9 +26,13 @@ Then open http://localhost:4173.
 ## Add a project
 
 1. Copy a file in `content/projects/` and change the words. Every block is optional.
-2. Add it to the `projects` list in `build.mjs`.
+2. Add it to the `projects` list in `build.mjs`. The order in that list is the order on the page.
 
-It then shows up on the front screen, in the list of questions and as its own section.
+It then shows up in the list of questions and as its own section. The first four are also on the front screen. Yellow and black take turns by themselves.
+
+Some blocks to pick from: `shots` (big pictures), `app` (screens next to what they do), `steps` (a picture that changes while you scroll), `flow` (steps in a row), `cloud` (a map of what runs where, icons in `src/cloud.mjs`) and `results` (charts). `skills` adds to the skills section.
+
+A project with `draft: true` shows up with `npm start`, but `npm run release` leaves it out, together with its skills.
 
 ## Publish
 

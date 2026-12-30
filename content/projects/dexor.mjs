@@ -3,7 +3,6 @@
 export default {
   id: 'dexor',
   name: 'DeXOR',
-  tone: 'sun',
   fit: 0.3,
   when: 'University of Ottawa, fall 2026',
   by: 'With Prabhjot Singh',
